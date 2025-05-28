@@ -1,5 +1,3 @@
-import products from "./products.json";
-
 class Product {
   constructor(name: string, price: number) {
     this.name = name;
@@ -8,6 +6,20 @@ class Product {
   id: number;
   name: string;
   price: number;
+
+  // Método estático que recibe un array y filtra los productos más baratos que el precio dado
+  static findProductsBelow(
+    price: number,
+    productsList: { id: number; name: string; price: number }[]
+  ): Product[] {
+    return productsList
+      .filter((product) => product.price < price)
+      .map((product) => {
+        const newProduct = new Product(product.name, product.price);
+        newProduct.id = product.id; // Asignamos el id
+        return newProduct;
+      });
+  }
 }
 
 class User {
@@ -16,14 +28,13 @@ class User {
   }
   name: string;
   products: Product[] = [];
+
   addProduct(newProduct: Product) {
     this.products.push(newProduct);
   }
+
   addProducts(newProducts: Product[]) {
-    // esto no funciona:
-    this.products.push(newProducts);
-    // pista: push no suma muchos items (agrega de a uno)
+    this.products.push(...newProducts);
   }
 }
-
 export { User, Product };
