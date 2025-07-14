@@ -8,6 +8,11 @@ class Product {
   id: number;
   name: string;
   price: number;
+  static findProductsBelow(precioBase: number): Product[] {
+    const precioUsuario = precioBase;
+    const filtrados = products.filter((a) => a.price < precioUsuario);
+    return filtrados;
+  }
 }
 
 class User {
@@ -16,13 +21,27 @@ class User {
   }
   name: string;
   products: Product[] = [];
+
   addProduct(newProduct: Product) {
-    this.products.push(newProduct);
+    if (this.products.length > 0) {
+      // Asignar un ID único al nuevo producto
+      newProduct.id =
+        Math.max(...this.products.map((product) => product.id)) + 1;
+    } else {
+      newProduct.id = 1; // Primer producto
+    }
+    this.products.push(newProduct); // Agregar el producto al array
   }
+
   addProducts(newProducts: Product[]) {
-    // esto no funciona:
-    this.products.push(newProducts);
-    // pista: push no suma muchos items (agrega de a uno)
+    const long = newProducts.length;
+    if (long > 0) {
+      newProducts.forEach((element) => {
+        this.products.push(element);
+      });
+    } else {
+      console.log("No hay ningun producto para agregar.");
+    }
   }
 }
 
