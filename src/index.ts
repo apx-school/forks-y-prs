@@ -1,3 +1,4 @@
+
 import products from "./products.json";
 
 class Product {
@@ -8,6 +9,12 @@ class Product {
   id: number;
   name: string;
   price: number;
+
+  // Método estático para filtrar productos por precio menor al dado
+  static findProductsBelow(precioBase: number) {
+    // products.json se importa afuera, pero para que funcione acá, usamos el array products
+    return products.filter(product => product.price < precioBase);
+  }
 }
 
 class User {
@@ -16,13 +23,15 @@ class User {
   }
   name: string;
   products: Product[] = [];
+
   addProduct(newProduct: Product) {
     this.products.push(newProduct);
   }
+
   addProducts(newProducts: Product[]) {
-    // esto no funciona:
-    this.products.push(newProducts);
-    // pista: push no suma muchos items (agrega de a uno)
+    for (let i = 0; i < newProducts.length; i++) {
+      this.products.push(newProducts[i]);
+    }
   }
 }
 
