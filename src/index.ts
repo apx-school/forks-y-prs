@@ -8,6 +8,12 @@ class Product {
   id: number;
   name: string;
   price: number;
+
+  static findProductsBelow(precioBase: number): Product[] {
+    return products.filter(
+      (product) => product.price < precioBase
+    ) as Product[];
+  }
 }
 
 class User {
@@ -21,9 +27,18 @@ class User {
   }
   addProducts(newProducts: Product[]) {
     // esto no funciona:
-    this.products.push(newProducts);
-    // pista: push no suma muchos items (agrega de a uno)
+    newProducts.forEach((product) => this.products.push(product));
   }
 }
+
+const user = new User("Mervin");
+
+// Crear instancias de Product a partir de los datos
+const productInstances = products.map(
+  (item) => new Product(item.name, item.price)
+);
+
+// Agregar los productos al usuario
+user.addProducts(productInstances);
 
 export { User, Product };
