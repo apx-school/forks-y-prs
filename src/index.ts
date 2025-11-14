@@ -8,6 +8,12 @@ class Product {
   id: number;
   name: string;
   price: number;
+
+  static findProductsBelow(precioBase:number): Product[] {
+    const result = products.filter((product) => product.price < precioBase )
+    return result
+  }
+
 }
 
 class User {
@@ -21,7 +27,9 @@ class User {
   }
   addProducts(newProducts: Product[]) {
     // esto no funciona:
-    this.products.push(newProducts);
+    newProducts.forEach((product) => {
+      this.products.push(product);
+    })
     // pista: push no suma muchos items (agrega de a uno)
   }
 }
