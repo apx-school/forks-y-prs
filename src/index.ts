@@ -8,6 +8,17 @@ class Product {
   id: number;
   name: string;
   price: number;
+
+  static findProductsBelow(precioBase: number) {
+    const arrayVacio = [];
+    for (let i = 0; i < products.length; i++) {
+      const element = products[i];
+      if (precioBase >= element.price) {
+        arrayVacio.push(element);
+      }
+    }
+    return arrayVacio;
+  }
 }
 
 class User {
@@ -21,7 +32,11 @@ class User {
   }
   addProducts(newProducts: Product[]) {
     // esto no funciona:
-    this.products.push(newProducts);
+    for (let i = 0; i < newProducts.length; i++) {
+      const element = newProducts[i];
+      this.products.push(element);
+    }
+    //this.products.push();
     // pista: push no suma muchos items (agrega de a uno)
   }
 }
