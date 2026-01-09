@@ -21,8 +21,10 @@ class User {
   }
   addProducts(newProducts: Product[]) {
     // esto no funciona:
-    this.products.push(newProducts);
+    //this.products.push(newProducts);
     // pista: push no suma muchos items (agrega de a uno)
+    // solucion: this.products.push(...newProducts);
+    this.products.push(...newProducts);
   }
 }
 

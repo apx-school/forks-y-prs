@@ -18,10 +18,17 @@ test("Testeo la clase Product y sus métodos", (t) => {
 
   // El método estatico findProductsBelow no existe
   // tenés que hacer que funcione
-  const productosNoTanCaros = Product.findProductsBelow(250);
+  const productosNoTanCaros = Product.findProductsBelow(1000);
+
+  const productosCaros = Product.findProductsBelow(1000);
 
   user.addProduct(producto);
   user.addProducts(productosNoTanCaros);
+  user.addProducts(productosCaros);
+
+  t.is(productosNoTanCaros.length, 2);
+  t.is(productosCaros.length, 0);
+  t.is(user.products.length, 3);
 
   t.is(user.products[0].name, "termo");
   t.is(user.products[0].price, 500);
