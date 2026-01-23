@@ -25,5 +25,6 @@ class User {
     // pista: push no suma muchos items (agrega de a uno)
   }
 }
+console.log("pepe");
 
 export { User, Product };
