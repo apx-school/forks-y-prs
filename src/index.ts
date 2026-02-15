@@ -1,28 +1,45 @@
-import products from "./products.json";
-
 class Product {
-  constructor(name: string, price: number) {
-    this.name = name;
-    this.price = price;
-  }
+  static products: Product[] = [];
+  private static nextId: number = 1;
+
   id: number;
   name: string;
   price: number;
+
+  constructor(name: string, price: number) {
+    this.id = Product.nextId++;
+    this.name = name;
+    this.price = price;
+
+    Product.products.push(this);
+  }
+
+  getName(): string {
+    return this.name;
+  }
+
+  static findProductsBelow(price: number): Product[] {
+    return Product.products.filter(product => product.price < price);
+  }
 }
+new Product ("mate", 100);
+new Product ("yerba", 200);
+new Product ("termo", 300);
 
 class User {
+  name: string;
+  products: Product[] = [];
+
   constructor(name: string) {
     this.name = name;
   }
-  name: string;
-  products: Product[] = [];
+
   addProduct(newProduct: Product) {
     this.products.push(newProduct);
   }
+
   addProducts(newProducts: Product[]) {
-    // esto no funciona:
-    this.products.push(newProducts);
-    // pista: push no suma muchos items (agrega de a uno)
+    this.products.push(...newProducts);
   }
 }
 
