@@ -8,6 +8,10 @@ class Product {
   id: number;
   name: string;
   price: number;
+
+  static findProductsBelow(valor:number):Product[]{
+    return products.filter( p => p.price < valor);
+  }
 }
 
 class User {
@@ -21,8 +25,8 @@ class User {
   }
   addProducts(newProducts: Product[]) {
     // esto no funciona:
-    this.products.push(newProducts);
-    // pista: push no suma muchos items (agrega de a uno)
+    this.products.push(...newProducts); //esto es un spread operator. funciona sin mapear a Product los objetos literales.
+    //this.products.concat(newProducts); //solo funciona si esta mapeado newProducts a instancias de Product
   }
 }
 
