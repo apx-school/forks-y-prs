@@ -5,7 +5,7 @@ class Product {
     this.name = name;
     this.price = price;
   }
-  id: number;
+  id: number = 0;
   name: string;
   price: number;
 }
@@ -16,13 +16,13 @@ class User {
   }
   name: string;
   products: Product[] = [];
+
   addProduct(newProduct: Product) {
     this.products.push(newProduct);
   }
+
   addProducts(newProducts: Product[]) {
-    // esto no funciona:
-    this.products.push(newProducts);
-    // pista: push no suma muchos items (agrega de a uno)
+    this.products.push(...newProducts);
   }
 }
 
